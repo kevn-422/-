@@ -123,13 +123,36 @@
 
 
 <style id="highway-wide-ui-layout">
-  body { width:100%; }
-  #canvasContainer, header, #weatherPanel, #seasonWeatherPanel, #randomEventPanel {
-    width:100%;
-    max-width:960px !important;
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    overflow-x: hidden;
   }
-  @media (max-width:768px) {
-    body { padding-left:6px; padding-right:6px; }
+  body {
+    align-items: stretch !important;
+    padding-left: clamp(6px, 1.2vw, 18px) !important;
+    padding-right: clamp(6px, 1.2vw, 18px) !important;
+  }
+  body > header,
+  body > #canvasContainer {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    align-self: stretch !important;
+  }
+  #canvasContainer {
+    min-height: min(72vh, 820px);
+  }
+  #canvasContainer > canvas {
+    max-width: 100%;
+  }
+  @media (max-width: 768px) {
+    body { padding-left: 5px !important; padding-right: 5px !important; }
+    body > header { padding: 7px !important; }
+    #canvasContainer { min-height: 58vh; }
   }
 </style>
 
@@ -148,7 +171,7 @@
   </div>
 
   <!-- MAIN HUD & TOP ROUTE BAR -->
-  <header class="relative w-full max-w-[960px] bg-slate-900/90 border border-slate-700/80 rounded-2xl p-2.5 shadow-2xl backdrop-blur-md flex flex-col gap-2 z-[60]">
+  <header class="relative w-full max-w-none bg-slate-900/90 border border-slate-700/80 rounded-2xl p-2.5 shadow-2xl backdrop-blur-md flex flex-col gap-2 z-[60]">
     <div class="flex justify-between items-center px-2">
       <!-- Active Route & Distance -->
       <div class="flex items-center gap-3">
@@ -244,7 +267,7 @@
   </header>
 
   <!-- WIDESCREEN GAME CANVAS CONTAINER -->
-  <main id="canvasContainer" class="relative w-full max-w-[960px] my-auto flex-1 flex items-center justify-center overflow-hidden rounded-2xl border-2 border-slate-700/80 shadow-2xl bg-slate-950 my-2">
+  <main id="canvasContainer" class="relative w-full max-w-none my-auto flex-1 flex items-center justify-center overflow-hidden rounded-2xl border-2 border-slate-700/80 shadow-2xl bg-slate-950 my-2">
 
 <div id="highwayVmsBoard" class="vms-hidden" role="status" aria-live="polite">
   <div class="vms-top">
